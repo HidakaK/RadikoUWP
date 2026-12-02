@@ -484,8 +484,17 @@ namespace RadikoUWP
             }
 
             // 番組表はその日の最初の番組 (5:00 台) から表示する。
-            // ただし、この日の番組を詳細に表示中なら、その番組が上端に来るようにする
+            // 今日は直近の番組 (最後に聴けるようになった番組。まだ無ければ放送中の番組) から表示する。
+            // どちらの場合も、この日の番組を詳細に表示中なら、その番組が上端に来るようにする
             TimefreeProgram scrollTarget = list[0];
+            var now = DateTimeOffset.Now;
+            if (day.Date == RadikoStationService.BroadcastDateOf(now))
+            {
+                // 番組表はキャッシュされるため、聴けるかどうかの判定ではなく現在時刻で決める
+                scrollTarget = list.LastOrDefault(p => p.Info.End <= now)
+                               ?? list.FirstOrDefault(p => p.Info.Start <= now && now < p.Info.End)
+                               ?? list[0];
+            }
             if (_detailKind == DetailKind.Timefree && _selectedProgram != null)
             {
                 var same = list.FirstOrDefault(p => IsSameProgram(p, _selectedProgram));
