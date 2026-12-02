@@ -483,16 +483,19 @@ namespace RadikoUWP
                 _programs.Add(program);
             }
 
-            // 最も新しい聴ける番組までスクロール
-            var latest = list.LastOrDefault(p => p.IsAvailable);
-            if (latest != null)
-                ProgramListView.ScrollIntoView(latest);
+            // 番組表はその日の最初の番組 (5:00 台) から表示する。
+            // ただし、この日の番組を詳細に表示中なら、その番組が上端に来るようにする
+            TimefreeProgram scrollTarget = list[0];
             if (_detailKind == DetailKind.Timefree && _selectedProgram != null)
             {
                 var same = list.FirstOrDefault(p => IsSameProgram(p, _selectedProgram));
                 if (same != null)
+                {
                     ProgramListView.SelectedItem = same;
+                    scrollTarget = same;
+                }
             }
+            ProgramListView.ScrollIntoView(scrollTarget, ScrollIntoViewAlignment.Leading);
         }
 
         private void ShowTimefreeEmpty(string message)
