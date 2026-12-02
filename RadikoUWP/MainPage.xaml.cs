@@ -2,10 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
 using RadikoUWP.Models;
 using RadikoUWP.Services;
 using Windows.Media.Playback;
+using Windows.System.Threading;
 using Windows.UI.Core;
 using Windows.UI.Xaml;
 using Windows.UI.Xaml.Automation;
@@ -35,7 +37,19 @@ namespace RadikoUWP
         private readonly Dictionary<string, Dictionary<string, List<TimefreeProgram>>> _weeklyCache =
             new Dictionary<string, Dictionary<string, List<TimefreeProgram>>>();
 
-        private readonly DispatcherTimer _programTimer = new DispatcherTimer();
+        // 番組の経過表示 (プログレス バー) だけを更新する。番組情報の再取得は _programRefreshTimer で行う
+        private readonly DispatcherTimer _programTimer = new DispatcherTimer { Interval = TimeSpan.FromSeconds(30) };
+
+        // 番組情報の再取得 (ロック画面・ライブ タイル・一覧)
+        //   - 番組の終了時刻ちょうど (+5 秒) に取り直す
+        //   - 取得に失敗したら前の情報を残し、1 分後に取り直す
+        //   - UI のタイマーではなくスレッドプールのタイマーを使い、バックグラウンド再生中も確実に動かす
+        private static readonly TimeSpan ProgramRefreshMargin = TimeSpan.FromSeconds(5);
+        private static readonly TimeSpan ProgramRetryDelay = TimeSpan.FromMinutes(1);
+        private static readonly TimeSpan ProgramMaxRefreshDelay = TimeSpan.FromMinutes(10);
+        private readonly object _programRefreshLock = new object();
+        private ThreadPoolTimer _programRefreshTimer;
+        private int _refreshingPrograms;    // 0 = 待機中, 1 = 取得中 (二重実行防止)
         private readonly DispatcherTimer _positionTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(500) };
         private readonly DispatcherTimer _seekTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(350) };
 
@@ -77,7 +91,7 @@ namespace RadikoUWP
             TimefreeStationListView.ItemsSource = _stations;
             PlayerElement.SetMediaPlayer(_playerService.MediaPlayer);
 
-            _programTimer.Tick += ProgramTimer_Tick;
+            _programTimer.Tick += (s, e) => UpdateProgramProgress();
             _positionTimer.Tick += (s, e) => UpdateTimeline();
             _seekTimer.Tick += SeekTimer_Tick;
 
@@ -91,6 +105,17 @@ namespace RadikoUWP
             Loaded -= MainPage_Loaded;
             UpdateMasterDetailLayout();
             UpdatePlaybackUi();
+            _programTimer.Start();
+
+            // 中断から戻って表示されたとき、番組が切り替わっていれば取り直す
+            Window.Current.VisibilityChanged += (s, args) =>
+            {
+                var now = DateTimeOffset.Now;
+                if (args.Visible && _stations.Any(st => st.Program != null && st.Program.End <= now))
+                {
+                    var _ = RefreshProgramsAsync();
+                }
+            };
 
             // 起動時に自動で認証・一覧取得 (ボタン操作を不要にする)
             await LoadAsync();
@@ -182,48 +207,109 @@ namespace RadikoUWP
             }
         }
 
+        /// <summary>
+        /// 放送中の番組情報を取り直し、ロック画面 (システムのメディアコントロール)・ライブ タイル・一覧に反映する。
+        /// どのスレッドから呼んでもよい。
+        /// </summary>
         private async Task RefreshProgramsAsync()
         {
-            _programTimer.Stop();
             if (!_authService.IsAuthenticated)
                 return;
+            if (Interlocked.Exchange(ref _refreshingPrograms, 1) == 1)
+                return; // 取得中 (終わったら次回が予約される)
 
-            var programs = await _stationService.GetNowProgramsAsync(_authService.AreaId);
+            try
+            {
+                var programs = await _stationService.GetNowProgramsAsync(_authService.AreaId).ConfigureAwait(false);
+                if (programs == null)
+                {
+                    // 失敗: 前の番組情報を残したまま、しばらくして取り直す
+                    ScheduleProgramRefresh(ProgramRetryDelay);
+                    return;
+                }
+
+                // ロック画面とタイルは UI スレッドを待たずに更新する (画面オフ・バックグラウンド再生中でも確実に)
+                var playing = _playingStation;
+                if (playing != null && _playingProgram == null)
+                {
+                    ProgramInfo info;
+                    programs.TryGetValue(playing.Id, out info);
+                    _playerService.UpdateDisplay(playing.Name, info?.Title);
+                }
+
+                var tileStation = _tileLiveStation;
+                if (tileStation != null)
+                {
+                    ProgramInfo info;
+                    programs.TryGetValue(tileStation.Id, out info);
+                    LiveTileService.Update(tileStation.Name, info, false);
+                }
+
+                // 一覧・詳細ペインは UI スレッドで更新
+                await Dispatcher.RunAsync(CoreDispatcherPriority.Normal, () => ApplyNowPrograms(programs));
+
+                ScheduleProgramRefresh(NextProgramRefreshDelay(programs));
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"番組情報の更新に失敗: {ex.Message}");
+                ScheduleProgramRefresh(ProgramRetryDelay);
+            }
+            finally
+            {
+                Interlocked.Exchange(ref _refreshingPrograms, 0);
+            }
+        }
+
+        /// <summary>取り直した番組情報を一覧・詳細ペインに反映する (UI スレッド)。</summary>
+        private void ApplyNowPrograms(Dictionary<string, ProgramInfo> programs)
+        {
             foreach (var station in _stations)
             {
                 ProgramInfo info;
                 station.Program = programs.TryGetValue(station.Id, out info) ? info : null;
             }
 
+            // 再認証で局の一覧を作り直した場合に備え、同じ局の新しいインスタンスを指し直す
+            if (_tileLiveStation != null)
+                _tileLiveStation = _stations.FirstOrDefault(st => st.Id == _tileLiveStation.Id) ?? _tileLiveStation;
+
             UpdateDetail();
             UpdateMiniPlayer();
-            if (_playingStation != null && _playingProgram == null)
-                _playerService.UpdateDisplay(_playingStation.Name, _playingStation.ProgramTitle);
-
-            // ライブ タイル: 最後に聴いたライブ局の現在の番組に更新 (番組終了で期限切れ)
-            if (_tileLiveStation != null)
-            {
-                var tileStation = _stations.FirstOrDefault(st => st.Id == _tileLiveStation.Id);
-                if (tileStation != null)
-                {
-                    _tileLiveStation = tileStation;
-                    LiveTileService.Update(tileStation.Name, tileStation.Program, false);
-                }
-            }
-
-            // 番組の経過表示は 30 秒ごと、番組情報は番組が切り替わったら再取得
-            _programTimer.Interval = TimeSpan.FromSeconds(30);
-            _programTimer.Start();
         }
 
-        private async void ProgramTimer_Tick(object sender, object e)
+        /// <summary>
+        /// 次に取り直すまでの時間: エリア内で最も早く終わる番組の終了時刻 + 5 秒。
+        /// サーバーの番組表がまだ切り替わっていない (終了済みの番組が返る) 場合は 30 秒後。
+        /// </summary>
+        private static TimeSpan NextProgramRefreshDelay(Dictionary<string, ProgramInfo> programs)
         {
             var now = DateTimeOffset.Now;
-            bool ended = _stations.Any(s => s.Program != null && s.Program.End <= now);
-            if (ended && !_isLoading)
-                await RefreshProgramsAsync();
-            else
-                UpdateProgramProgress();
+            if (programs.Values.Any(p => p.End <= now))
+                return TimeSpan.FromSeconds(30);
+
+            var ends = programs.Values.Select(p => p.End).ToList();
+            if (ends.Count == 0)
+                return ProgramMaxRefreshDelay;
+
+            var delay = ends.Min() - now + ProgramRefreshMargin;
+            if (delay < ProgramRefreshMargin)
+                delay = ProgramRefreshMargin;
+            if (delay > ProgramMaxRefreshDelay)
+                delay = ProgramMaxRefreshDelay;
+            return delay;
+        }
+
+        private void ScheduleProgramRefresh(TimeSpan delay)
+        {
+            lock (_programRefreshLock)
+            {
+                _programRefreshTimer?.Cancel();
+                _programRefreshTimer = ThreadPoolTimer.CreateTimer(timer =>
+                {
+                    var _ = RefreshProgramsAsync();
+                }, delay);
+            }
         }
 
         private void SetLoading(bool loading)
