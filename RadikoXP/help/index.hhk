@@ -1,0 +1,20 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN"><HTML><HEAD><meta http-equiv="Content-Type" content="text/html; charset=utf-8"></HEAD><BODY><UL>
+<LI> <OBJECT type="text/sitemap"><param name="Name" value="ライブ"><param name="Local" value="live.htm"></OBJECT>
+<LI> <OBJECT type="text/sitemap"><param name="Name" value="タイムフリー"><param name="Local" value="timefree.htm"></OBJECT>
+<LI> <OBJECT type="text/sitemap"><param name="Name" value="再生位置"><param name="Local" value="timefree.htm"></OBJECT>
+<LI> <OBJECT type="text/sitemap"><param name="Name" value="一時停止"><param name="Local" value="timefree.htm"></OBJECT>
+<LI> <OBJECT type="text/sitemap"><param name="Name" value="音量"><param name="Local" value="live.htm"></OBJECT>
+<LI> <OBJECT type="text/sitemap"><param name="Name" value="消音"><param name="Local" value="live.htm"></OBJECT>
+<LI> <OBJECT type="text/sitemap"><param name="Name" value="プロパティ"><param name="Local" value="properties.htm"></OBJECT>
+<LI> <OBJECT type="text/sitemap"><param name="Name" value="コピー"><param name="Local" value="properties.htm"></OBJECT>
+<LI> <OBJECT type="text/sitemap"><param name="Name" value="ツール バー"><param name="Local" value="view.htm"></OBJECT>
+<LI> <OBJECT type="text/sitemap"><param name="Name" value="ステータス バー"><param name="Local" value="view.htm"></OBJECT>
+<LI> <OBJECT type="text/sitemap"><param name="Name" value="分割"><param name="Local" value="view.htm"></OBJECT>
+<LI> <OBJECT type="text/sitemap"><param name="Name" value="通知領域"><param name="Local" value="view.htm"></OBJECT>
+<LI> <OBJECT type="text/sitemap"><param name="Name" value="ショートカット キー"><param name="Local" value="keyboard.htm"></OBJECT>
+<LI> <OBJECT type="text/sitemap"><param name="Name" value="キーボード"><param name="Local" value="keyboard.htm"></OBJECT>
+<LI> <OBJECT type="text/sitemap"><param name="Name" value="エラー メッセージ"><param name="Local" value="trouble.htm"></OBJECT>
+<LI> <OBJECT type="text/sitemap"><param name="Name" value="接続できない"><param name="Local" value="trouble.htm"></OBJECT>
+<LI> <OBJECT type="text/sitemap"><param name="Name" value="配信が拒否された"><param name="Local" value="trouble.htm"></OBJECT>
+<LI> <OBJECT type="text/sitemap"><param name="Name" value="音声を出力できない"><param name="Local" value="trouble.htm"></OBJECT>
+</UL></BODY></HTML>

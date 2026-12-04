@@ -1,0 +1,325 @@
+// radiko XP クライアント リソース (UTF-8)
+#pragma code_page(65001)
+#include <windows.h>
+#include <commctrl.h>
+#include "../src/resource.h"
+
+LANGUAGE LANG_JAPANESE, SUBLANG_DEFAULT
+
+1 24 "app.manifest"
+
+IDI_APP          ICON   "app.ico"
+IDB_SMALLICONS   BITMAP "smallicons.bmp"
+IDB_TOOLBAR16    BITMAP "toolbar16.bmp"
+IDB_TOOLBAR16_HOT BITMAP "toolbar16_hot.bmp"
+IDB_TOOLBAR24    BITMAP "toolbar24.bmp"
+IDB_TOOLBAR24_HOT BITMAP "toolbar24_hot.bmp"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION     1,0,0,0
+PRODUCTVERSION  1,0,0,0
+FILEOS          VOS_NT_WINDOWS32
+FILETYPE        VFT_APP
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "041104B0"
+        BEGIN
+            VALUE "FileDescription", "radiko XP クライアント"
+            VALUE "FileVersion", "1.0.0.0"
+            VALUE "InternalName", "RadikoXP"
+            VALUE "OriginalFilename", "RadikoXP.exe"
+            VALUE "ProductName", "radiko XP クライアント"
+            VALUE "ProductVersion", "1.0.0.0"
+            VALUE "LegalCopyright", "GNU General Public License v2 以降"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0411, 1200
+    END
+END
+
+// ---- メニュー (6-1〜6-17、12-3: 推奨アクセス キー、11-18: 日本語は末尾の括弧) ----
+IDR_MAINMENU MENU
+BEGIN
+    POPUP "ファイル(&F)"
+    BEGIN
+        MENUITEM "プロパティ(&R)\tAlt+Enter",   ID_FILE_PROPERTIES
+        MENUITEM SEPARATOR
+        MENUITEM "終了(&X)",                    ID_FILE_EXIT
+    END
+    POPUP "編集(&E)"
+    BEGIN
+        MENUITEM "コピー(&C)\tCtrl+C",          ID_EDIT_COPY
+    END
+    POPUP "表示(&V)"
+    BEGIN
+        POPUP "ツール バー(&T)"
+        BEGIN
+            MENUITEM "標準のボタン(&S)",         ID_VIEW_TOOLBAR
+            MENUITEM SEPARATOR
+            MENUITEM "大きいアイコン(&L)",       ID_VIEW_TB_LARGE
+            MENUITEM "ボタン名を表示(&B)",       ID_VIEW_TB_LABELS
+        END
+        MENUITEM "ステータス バー(&S)",          ID_VIEW_STATUSBAR
+        MENUITEM SEPARATOR
+        MENUITEM "ライブ(&L)",                  ID_VIEW_LIVE
+        MENUITEM "タイムフリー(&M)",            ID_VIEW_TIMEFREE
+        MENUITEM SEPARATOR
+        MENUITEM "分割(&P)",                    ID_VIEW_SPLIT
+        MENUITEM "通知領域にアイコンを表示(&N)", ID_VIEW_TRAYICON
+        MENUITEM SEPARATOR
+        MENUITEM "最新の情報に更新(&R)\tF5",     ID_VIEW_REFRESH
+    END
+    POPUP "再生(&P)"
+    BEGIN
+        MENUITEM "再生(&P)",                    ID_PLAY_PLAYPAUSE
+        MENUITEM "停止(&S)",                    ID_PLAY_STOP
+        MENUITEM SEPARATOR
+        MENUITEM "10 秒戻る(&B)",               ID_PLAY_BACK
+        MENUITEM "30 秒進む(&F)",               ID_PLAY_FORWARD
+        MENUITEM SEPARATOR
+        MENUITEM "音量を上げる(&U)",            ID_PLAY_VOLUP
+        MENUITEM "音量を下げる(&D)",            ID_PLAY_VOLDOWN
+        MENUITEM "消音(&M)",                    ID_PLAY_MUTE
+    END
+    POPUP "ヘルプ(&H)"
+    BEGIN
+        MENUITEM "ヘルプ トピック(&T)\tF1",      ID_HELP_TOPICS
+        MENUITEM SEPARATOR
+        MENUITEM "バージョン情報(&A)",           ID_HELP_ABOUT
+    END
+END
+
+// ショートカット メニュー (6-6: 主コマンド → コピー → プロパティ。6-7: ショートカット キーは表示しない)
+IDR_POPUPS MENU
+BEGIN
+    POPUP "局"
+    BEGIN
+        MENUITEM "再生(&P)",                    ID_PLAY_PLAY
+        MENUITEM SEPARATOR
+        MENUITEM "コピー(&C)",                  ID_EDIT_COPY
+        MENUITEM SEPARATOR
+        MENUITEM "プロパティ(&R)",              ID_FILE_PROPERTIES
+    END
+    POPUP "番組"
+    BEGIN
+        MENUITEM "再生(&P)",                    ID_PLAY_PLAY
+        MENUITEM SEPARATOR
+        MENUITEM "コピー(&C)",                  ID_EDIT_COPY
+        MENUITEM SEPARATOR
+        MENUITEM "プロパティ(&R)",              ID_FILE_PROPERTIES
+    END
+    POPUP "一覧"
+    BEGIN
+        MENUITEM "最新の情報に更新(&R)",         ID_VIEW_REFRESH
+    END
+    POPUP "通知領域"
+    BEGIN
+        MENUITEM "radiko を開く(&O)",            ID_TRAY_OPEN
+        MENUITEM SEPARATOR
+        MENUITEM "再生(&P)",                    ID_PLAY_PLAYPAUSE
+        MENUITEM "停止(&S)",                    ID_PLAY_STOP
+        MENUITEM SEPARATOR
+        MENUITEM "通知領域にアイコンを表示(&N)", ID_VIEW_TRAYICON
+        MENUITEM "終了(&X)",                    ID_FILE_EXIT
+    END
+    POPUP "フォルダー"
+    BEGIN
+        MENUITEM "開く(&O)",                    ID_ITEM_OPEN
+        MENUITEM SEPARATOR
+        MENUITEM "最新の情報に更新(&R)",         ID_VIEW_REFRESH
+    END
+END
+
+// ショートカット キー (12-1: 標準の割り当てだけを使う)
+IDR_ACCEL ACCELERATORS
+BEGIN
+    VK_F5,      ID_VIEW_REFRESH,     VIRTKEY
+    "C",        ID_EDIT_COPY,        VIRTKEY, CONTROL
+    VK_RETURN,  ID_FILE_PROPERTIES,  VIRTKEY, ALT
+    VK_F1,      ID_HELP_TOPICS,      VIRTKEY
+    VK_F6,      ID_NEXTPANE,         VIRTKEY
+    VK_F6,      ID_PREVPANE,         VIRTKEY, SHIFT
+    VK_TAB,     ID_NEXTPANE,         VIRTKEY, CONTROL
+    VK_TAB,     ID_PREVPANE,         VIRTKEY, CONTROL, SHIFT
+END
+
+// ---- ダイアログ (10-18〜10-23: DLU、余白 7、ボタン 50x14、13-1: 幅 234 以内) ----
+IDD_ABOUT DIALOGEX 0, 0, 230, 170
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | DS_CONTEXTHELP | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "バージョン情報"
+FONT 9, "MS Shell Dlg 2", 0, 0, 0x1
+BEGIN
+    ICON            IDI_APP, IDC_A_ICON, 7, 7, 21, 20
+    LTEXT           "radiko XP クライアント", IDC_A_NAME, 36, 7, 187, 8
+    LTEXT           "", IDC_A_VERSION, 36, 19, 187, 8
+    LTEXT           "", IDC_A_COPYRIGHT, 36, 31, 187, 8
+    LTEXT           "ライセンスと注意事項(&L):", IDC_A_LICENSE_LABEL, 7, 48, 216, 8
+    EDITTEXT        IDC_A_LICENSE, 7, 59, 216, 83, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL | WS_TABSTOP
+    DEFPUSHBUTTON   "OK", IDOK, 173, 149, 50, 14
+END
+
+// プロパティ シートのページ (7-2: 212 x 188)
+IDD_PROP_GENERAL DIALOGEX 0, 0, 212, 188
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD | WS_CAPTION
+CAPTION "全般"
+FONT 9, "MS Shell Dlg 2", 0, 0, 0x1
+BEGIN
+    CONTROL         "", IDC_P_IMAGE, "Static", SS_OWNERDRAW, 7, 7, 80, 45
+    EDITTEXT        IDC_P_TITLE, 95, 7, 110, 45, ES_MULTILINE | ES_READONLY | NOT WS_BORDER | NOT WS_TABSTOP
+    CONTROL         "", IDC_P_SEP, "Static", SS_ETCHEDHORZ, 7, 59, 198, 1
+    LTEXT           "放送局:", IDC_P_STATION_L, 7, 69, 50, 8
+    EDITTEXT        IDC_P_STATION, 60, 69, 145, 10, ES_AUTOHSCROLL | ES_READONLY | NOT WS_BORDER | NOT WS_TABSTOP
+    LTEXT           "放送日時:", IDC_P_TIME_L, 7, 84, 50, 8
+    EDITTEXT        IDC_P_TIME, 60, 84, 145, 10, ES_AUTOHSCROLL | ES_READONLY | NOT WS_BORDER | NOT WS_TABSTOP
+    LTEXT           "出演者:", IDC_P_PERFORMER_L, 7, 99, 50, 8
+    EDITTEXT        IDC_P_PERFORMER, 60, 99, 145, 26, ES_MULTILINE | ES_READONLY | NOT WS_BORDER | NOT WS_TABSTOP
+    LTEXT           "状態:", IDC_P_STATE_L, 7, 130, 50, 8
+    EDITTEXT        IDC_P_STATE, 60, 130, 145, 10, ES_AUTOHSCROLL | ES_READONLY | NOT WS_BORDER | NOT WS_TABSTOP
+END
+
+IDD_PROP_DESC DIALOGEX 0, 0, 212, 188
+STYLE DS_SHELLFONT | DS_CONTROL | WS_CHILD | WS_CAPTION
+CAPTION "概要"
+FONT 9, "MS Shell Dlg 2", 0, 0, 0x1
+BEGIN
+    LTEXT           "番組の概要(&D):", IDC_P_DESC_L, 7, 7, 198, 8
+    EDITTEXT        IDC_P_DESC, 7, 18, 198, 163, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL | WS_TABSTOP
+END
+
+// ---- 文字列 (11-12) ----
+STRINGTABLE
+BEGIN
+    IDS_APPNAME             "radiko"
+    IDS_TITLE_PLAYING       "radiko - %s"
+    IDS_TREE_LIVE           "ライブ"
+    IDS_TREE_TIMEFREE       "タイムフリー"
+    IDS_TODAY               "今日 %s"
+    IDS_YESTERDAY           "昨日 %s"
+    IDS_COL_STATION         "放送局"
+    IDS_COL_NOWPROGRAM      "放送中の番組"
+    IDS_COL_TIME            "時間"
+    IDS_COL_SUMMARY         "概要"
+    IDS_COL_TITLE           "番組名"
+    IDS_COL_PERFORMER       "出演者"
+    IDS_COL_STATE           "状態"
+    IDS_COL_DATE            "日付"
+    IDS_COL_COUNT           "番組数"
+    IDS_TF_NOTYET           "放送前"
+    IDS_TF_ONAIR            "放送中 (終了後に聴けます)"
+    IDS_TF_EXPIRED          "公開期間外"
+    IDS_TF_NOTALLOWED       "タイムフリー対象外"
+    IDS_TF_AVAILABLE        "聴けます"
+    IDS_ST_CONNECTING       "radiko に接続しています..."
+    IDS_ST_READY            "放送局を選んで [再生] をクリックしてください。"
+    IDS_ST_PLAYING          "再生中: %s"
+    IDS_ST_BUFFERING        "%s に接続しています..."
+    IDS_ST_PAUSED           "一時停止中: %s"
+    IDS_ST_STOPPED          "停止しました。"
+    IDS_ST_AREA             "%s (%s)"
+    IDS_ST_LOADING_PROGRAMS "番組表を読み込んでいます..."
+    IDS_ST_CONNECT_FAILED   "radiko に接続できませんでした。"
+    IDS_ST_PROGRAMS_FAILED  "番組表を読み込めませんでした。"
+    IDS_ST_TF_PLAYING       "再生中: %s - %s (タイムフリー)"
+    IDS_ST_PLAYING_PROGRAM  "再生中: %s - %s"
+    IDS_ST_CONNECTING_TO    "%s に接続しています..."
+    IDS_INFO_CONNECT_FAILED "radiko に接続できませんでした。\r\n\r\nインターネットに接続されていることを確認してから、[表示] メニューの [最新の情報に更新] をクリックしてください。radiko は日本国内からだけ利用できます。"
+    IDS_INFO_SELECT         "一覧から放送局または番組を選ぶと、ここに詳細が表示されます。"
+    IDS_INFO_NOPROGRAM      "%s\r\n\r\n番組の情報はありません。"
+    IDS_INFO_FMT            "%s\r\n%s\r\n%s\r\n%s\r\n\r\n%s"
+    IDS_INFO_LOADING        "読み込んでいます..."
+    IDS_INFO_NOPROGRAMS_DAY "この日の番組はありません。"
+    IDS_INFO_STATION_FOLDER "%s のタイムフリー番組表です。日付を選んでください。"
+    IDS_INFO_TF_FOLDER      "タイムフリーでは、過去 7 日間の番組を聴くことができます。放送局を選んでください。"
+    IDS_INFO_DATE_FOLDER    "%s の番組表です。番組を選んで [再生] をクリックしてください。"
+    IDS_PROGRAMS_COUNT      "%d 件"
+    IDS_LABEL_TREE          "表示する項目(&T):"
+    IDS_LABEL_LIST          "一覧(&I):"
+    IDS_LABEL_INFO          "詳細(&D):"
+    IDS_LABEL_POS           "再生位置(&O):"
+    IDS_LABEL_VOL           "音量(&U):"
+    IDS_BTN_PLAY            "再生(&L)"
+    IDS_BTN_PAUSE           "一時停止(&A)"
+    IDS_BTN_STOP            "停止(&S)"
+    IDS_MENU_PLAY           "再生(&P)"
+    IDS_MENU_PAUSE          "一時停止(&P)"
+    IDS_PROP_TITLE          "%s のプロパティ"
+    IDS_PROP_TAB_GENERAL    "全般"
+    IDS_PROP_TAB_DESC       "概要"
+    IDS_PROP_LIVE           "ライブ (放送中)"
+    IDS_MSG_PLAY_FAILED     "%s を再生できません。\n\n%s"
+    IDS_MSG_NOT_AVAILABLE   "「%s」は今は聴けません (%s)。"
+    IDS_MSG_ALREADY         "radiko は既に起動しています。"
+    IDS_ERR_STREAM_DENIED   "配信が拒否されました。[表示] メニューの [最新の情報に更新] をクリックして、もう一度接続してください。"
+    IDS_ERR_TIMEFREE_DENIED "配信が拒否されました。この番組の聴取時間 (3 時間) を超えたか、接続の期限が切れた可能性があります。[表示] メニューの [最新の情報に更新] をクリックしてから、もう一度お試しください。"
+    IDS_ERR_STREAM_OPEN     "番組の配信に接続できませんでした。しばらくしてから、もう一度お試しください。"
+    IDS_ERR_STREAM_LOST     "配信が途切れました。インターネットへの接続を確認して、もう一度再生してください。"
+    IDS_ERR_AUDIO_DEVICE    "音声を出力できません。サウンド デバイスが使えることを確認してください。"
+    IDS_ERR_STREAM_FORMAT   "この配信の形式には対応していません。"
+    IDS_ERR_NOT_CONNECTED   "radiko に接続されていません。[表示] メニューの [最新の情報に更新] をクリックしてください。"
+    IDS_ERR_STARTUP         "radiko を起動できませんでした。"
+    IDS_TRAY_TIP_IDLE       "radiko"
+    IDS_TRAY_BALLOON_TITLE  "radiko"
+    IDS_ABOUT_VERSION       "バージョン 1.0"
+    IDS_ABOUT_COPYRIGHT     "radiko の非公式クライアントです。"
+    IDS_ABOUT_LICENSE       "このプログラムは、GNU General Public License (GPL) バージョン 2 以降の条件で配布されます。\r\n\r\n使用しているソフトウェア:\r\n・FAAD2 2.11.1 (AAC デコーダー) - GPL v2 以降\r\n・Mbed TLS 2.28.8 (TLS 1.2) - Apache License 2.0\r\n・Mozilla の CA 証明書一覧 (cacert.pem) - MPL 2.0\r\n\r\n注意事項:\r\n・radiko は株式会社 radiko の商標です。このプログラムは株式会社 radiko とは関係ありません。\r\n・radiko の利用規約に従ってご利用ください。番組の録音・保存はできません。\r\n・接続元の IP アドレスで判定されたエリアの放送局だけを聴けます。\r\n・タイムフリーは過去 7 日間の番組を、番組ごとに聴き始めてから 24 時間以内・合計 3 時間まで聴けます。"
+    IDS_TIP_PLAY            "再生"
+    IDS_TIP_PAUSE           "一時停止"
+    IDS_TIP_STOP            "停止"
+    IDS_TIP_REFRESH         "最新の情報に更新 (F5)"
+    IDS_TIP_PROPERTIES      "プロパティ (Alt+Enter)"
+    IDS_POS_TEXT            "%s / %s"
+    IDS_POS_LIVE            "ライブ"
+    IDS_STATE_PLAYING       "再生中"
+    IDS_HELP_MISSING        "ヘルプ ファイル (radiko.chm) が見つかりません。radiko を再インストールしてください。"
+
+    // メニュー項目の説明 (9-4: 動詞で始めない日本語では「〜します。」で統一)
+    60001                   "選んだ放送局または番組のプロパティを表示します。"
+    60002                   "radiko を終了します。"
+    60010                   "選んだ放送局または番組の情報をクリップボードにコピーします。"
+    60020                   "ツール バーを表示または非表示にします。"
+    60021                   "ステータス バーを表示または非表示にします。"
+    60022                   "ライブ放送の放送局の一覧を表示します。"
+    60023                   "過去 7 日間の番組表を表示します。"
+    60024                   "左右の分割位置を矢印キーで変更します。Enter キーで確定、Esc キーで取り消します。"
+    60025                   "radiko に接続し直して、放送局と番組の情報を最新にします。"
+    60026                   "タスク バーの通知領域に radiko のアイコンを表示します。"
+    60027                   "ツール バーのボタンを大きく表示します。"
+    60028                   "ツール バーのボタンに名前を表示します。"
+    60030                   "選んだ放送局または番組を再生します。タイムフリーの再生中は一時停止します。"
+    60031                   "再生を停止します。"
+    60032                   "タイムフリーの再生位置を 10 秒戻します。"
+    60033                   "タイムフリーの再生位置を 30 秒進めます。"
+    60034                   "音量を上げます。"
+    60035                   "音量を下げます。"
+    60036                   "音を消します。もう一度選ぶと元に戻ります。"
+    60037                   "選んだ放送局または番組を再生します。"
+    60038                   "タイムフリーの再生を一時停止します。"
+    60040                   "radiko のヘルプを表示します。"
+    60041                   "radiko のバージョンとライセンスを表示します。"
+    60052                   "選んだ項目を開きます。"
+    60060                   "radiko のウィンドウを表示します。"
+
+    // 使えない理由 (9-4)
+    65001                   "放送局または番組を選ぶと使用できます。"
+    65010                   "放送局または番組を選ぶと使用できます。"
+    65030                   "放送局または番組を選ぶと使用できます。"
+    65031                   "再生中にだけ使用できます。"
+    65032                   "タイムフリーの再生中にだけ使用できます。"
+    65033                   "タイムフリーの再生中にだけ使用できます。"
+    65037                   "放送局または番組を選ぶと使用できます。"
+    65038                   "タイムフリーの再生中にだけ使用できます。"
+
+    // このヘルプは? (9-1: コントロール ID + 30000)
+    31203                   "radiko XP クライアントのバージョンです。"
+    31206                   "このプログラムのライセンス、使用しているソフトウェア、注意事項を表示します。"
+    31301                   "番組の画像を表示します。画像が無い番組では何も表示されません。"
+    31303                   "番組名を表示します。文字を選んでコピーできます。"
+    31305                   "番組を放送する放送局を表示します。"
+    31307                   "番組の放送日と放送時間を表示します。"
+    31309                   "番組の出演者を表示します。"
+    31311                   "タイムフリーで聴けるかどうかを表示します。"
+    31313                   "番組の概要を表示します。文字を選んでコピーできます。"
+END
