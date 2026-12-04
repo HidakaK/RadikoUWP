@@ -89,7 +89,8 @@ namespace RadikoUWP.Services
         }
 
         /// <summary>
-        /// エリア内の各局で現在放送中の番組を取得する (キー: 局 ID)。取得失敗時は空。
+        /// エリア内の各局で現在放送中の番組を取得する (キー: 局 ID)。
+        /// 取得に失敗した場合は null (番組が無い場合の空の結果と区別するため)。
         /// </summary>
         public async Task<Dictionary<string, ProgramInfo>> GetNowProgramsAsync(string areaId)
         {
@@ -141,6 +142,7 @@ namespace RadikoUWP.Services
             catch (Exception ex)
             {
                 System.Diagnostics.Debug.WriteLine($"番組情報の取得に失敗: {ex.Message}");
+                return null;
             }
             return result;
         }
