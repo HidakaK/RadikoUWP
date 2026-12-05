@@ -27,6 +27,11 @@
 #include <vector>
 #include <map>
 #include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <cstring>
+#include <cwchar>
+#include <cwctype>
 
 typedef std::vector<unsigned char> Bytes;
 

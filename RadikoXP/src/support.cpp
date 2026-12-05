@@ -1,5 +1,9 @@
 #include "support.h"
 #include <objidl.h>
+#include <algorithm>
+// Windows SDK の gdiplus.h は min/max マクロを前提にしている。NOMINMAX でマクロを消しているので
+// Gdiplus 名前空間に std::min / std::max を入れて補う (mingw の gdiplus.h では不要だが無害)
+namespace Gdiplus { using std::min; using std::max; }
 #include <gdiplus.h>
 #include <htmlhelp.h>
 

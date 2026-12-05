@@ -1,0 +1,114 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>15.0</VCProjectVersion>
+    <ProjectGuid>{AD14CA28-AF3E-4CA1-AFC8-BF1F09D6E19F}</ProjectGuid>
+    <RootNamespace>faad2</RootNamespace>
+    <ProjectName>faad2</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v141_xp</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v141_xp</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup>
+    <OutDir>$(SolutionDir)bin\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)obj\$(ProjectName)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PreprocessorDefinitions>WIN32;HAVE_CONFIG_H;_CRT_SECURE_NO_WARNINGS;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\third_party\faad2\include;..\third_party\faad2\libfaad;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>Level1</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <EnableEnhancedInstructionSet>NoExtensions</EnableEnhancedInstructionSet>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <SDLCheck>false</SDLCheck>
+      <CompileAs>CompileAsC</CompileAs>
+      <DisableSpecificWarnings>4244;4305;4018;4146;4267;4554;4702;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <PreprocessorDefinitions>WIN32;HAVE_CONFIG_H;_CRT_SECURE_NO_WARNINGS;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\third_party\faad2\include;..\third_party\faad2\libfaad;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>Level1</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <EnableEnhancedInstructionSet>NoExtensions</EnableEnhancedInstructionSet>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <SDLCheck>false</SDLCheck>
+      <CompileAs>CompileAsC</CompileAs>
+      <DisableSpecificWarnings>4244;4305;4018;4146;4267;4554;4702;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\third_party\faad2\libfaad\bits.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\cfft.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\common.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\decoder.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\drc.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\drm_dec.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\error.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\filtbank.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\hcr.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\huffman.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\ic_predict.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\is.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\lt_predict.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\mdct.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\mp4.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\ms.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\output.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\pns.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\ps_dec.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\ps_syntax.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\pulse.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\rvlc.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\sbr_dct.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\sbr_dec.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\sbr_e_nf.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\sbr_fbt.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\sbr_hfadj.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\sbr_hfgen.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\sbr_huff.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\sbr_qmf.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\sbr_syntax.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\sbr_tf_grid.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\specrec.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\ssr.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\ssr_fb.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\ssr_ipqf.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\syntax.c" />
+    <ClCompile Include="..\third_party\faad2\libfaad\tns.c" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

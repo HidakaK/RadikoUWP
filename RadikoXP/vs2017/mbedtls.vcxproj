@@ -1,0 +1,172 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>15.0</VCProjectVersion>
+    <ProjectGuid>{12F9AF6E-31B6-4BF5-8C0D-A8C7F4BA63EF}</ProjectGuid>
+    <RootNamespace>mbedtls</RootNamespace>
+    <ProjectName>mbedtls</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v141_xp</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v141_xp</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup>
+    <OutDir>$(SolutionDir)bin\$(Configuration)\</OutDir>
+    <IntDir>$(SolutionDir)obj\$(ProjectName)\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PreprocessorDefinitions>WIN32;_WIN32_WINNT=0x0501;WINVER=0x0501;_WIN32_IE=0x0600;NOMINMAX;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;_DEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\third_party\mbedtls\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>Level1</WarningLevel>
+      <Optimization>Disabled</Optimization>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <EnableEnhancedInstructionSet>NoExtensions</EnableEnhancedInstructionSet>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <SDLCheck>false</SDLCheck>
+      <CompileAs>CompileAsC</CompileAs>
+      <DisableSpecificWarnings>4244;4267;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <PreprocessorDefinitions>WIN32;_WIN32_WINNT=0x0501;WINVER=0x0501;_WIN32_IE=0x0600;NOMINMAX;_CRT_SECURE_NO_WARNINGS;_WINSOCK_DEPRECATED_NO_WARNINGS;NDEBUG;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>..\third_party\mbedtls\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <WarningLevel>Level1</WarningLevel>
+      <Optimization>MaxSpeed</Optimization>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <EnableEnhancedInstructionSet>NoExtensions</EnableEnhancedInstructionSet>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <SDLCheck>false</SDLCheck>
+      <CompileAs>CompileAsC</CompileAs>
+      <DisableSpecificWarnings>4244;4267;%(DisableSpecificWarnings)</DisableSpecificWarnings>
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="..\third_party\mbedtls\library\aes.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\aesni.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\arc4.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\aria.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\asn1parse.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\asn1write.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\base64.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\bignum.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\blowfish.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\camellia.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\ccm.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\certs.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\chacha20.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\chachapoly.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\cipher.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\cipher_wrap.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\cmac.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\constant_time.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\ctr_drbg.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\debug.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\des.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\dhm.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\ecdh.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\ecdsa.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\ecjpake.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\ecp.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\ecp_curves.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\entropy.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\entropy_poll.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\error.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\gcm.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\havege.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\hkdf.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\hmac_drbg.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\md.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\md2.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\md4.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\md5.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\memory_buffer_alloc.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\mps_reader.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\mps_trace.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\net_sockets.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\nist_kw.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\oid.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\padlock.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\pem.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\pk.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\pk_wrap.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\pkcs11.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\pkcs12.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\pkcs5.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\pkparse.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\pkwrite.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\platform.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\platform_util.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\poly1305.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\psa_crypto.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\psa_crypto_aead.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\psa_crypto_cipher.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\psa_crypto_client.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\psa_crypto_driver_wrappers.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\psa_crypto_ecp.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\psa_crypto_hash.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\psa_crypto_mac.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\psa_crypto_rsa.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\psa_crypto_se.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\psa_crypto_slot_management.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\psa_crypto_storage.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\psa_its_file.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\ripemd160.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\rsa.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\rsa_internal.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\sha1.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\sha256.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\sha512.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\ssl_cache.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\ssl_ciphersuites.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\ssl_cli.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\ssl_cookie.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\ssl_msg.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\ssl_srv.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\ssl_ticket.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\ssl_tls.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\ssl_tls13_keys.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\threading.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\timing.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\version.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\version_features.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\x509.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\x509_create.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\x509_crl.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\x509_crt.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\x509_csr.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\x509write_crt.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\x509write_csr.c" />
+    <ClCompile Include="..\third_party\mbedtls\library\xtea.c" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

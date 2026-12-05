@@ -1,6 +1,6 @@
 # radiko XP クライアント
 
-UWP 版 (`../RadikoUWP`) を Windows XP (SP2 以降、32 ビット) 向けに移植した Win32 ネイティブ アプリです。
+UWP 版 (`../RadikoUWP`) を Windows XP (32 ビット。mingw-w64 版は SP2 以降、Visual Studio 2017 版は SP3 以降) 向けに移植した Win32 ネイティブ アプリです。
 UI は次の資料に準拠して設計しました。項目ごとの根拠は `docs/guideline-checklist.md`、画面設計は `docs/design.md` にあります。
 
 - GUI_Xp.pdf (Windows XP Visual Guidelines)
@@ -17,6 +17,21 @@ UI は次の資料に準拠して設計しました。項目ごとの根拠は `
 - キーボードだけで全操作 (TAB / F6 / アクセス キー / 表示 > 分割)、メディア キー
 - ウィンドウ位置・分割位置・列幅・表示設定・音量をレジストリ (HKCU\Software\RadikoXP) に保存
 - 通知領域アイコン (オプション、既定はオフ)、二重起動の防止
+
+## ビルド (Visual Studio 2017)
+
+1. Visual Studio インストーラーで次を入れておきます。
+   - 「C++ によるデスクトップ開発」
+   - 個別のコンポーネント「C++ に関する Windows XP サポート」(v141_xp ツールセット)
+2. `RadikoXP.sln` を開き、構成を `Release` / `x86` にしてビルドします。
+3. `bin\Release\` に `RadikoXP.exe` と `cacert.pem` ができます (cacert.pem はビルド後イベントでコピー)。
+
+ソリューションには 3 つのプロジェクトがあります: `RadikoXP` (アプリ)、`faad2` と `mbedtls` (静的ライブラリ)。
+ランタイムは静的リンク (/MT) なので、XP 側に Visual C++ 再頒布可能パッケージは要りません。
+v141_xp ツールセットのランタイムは Windows XP SP3 以降に対応しています。
+ヘルプ (radiko.chm) は HTML Help Workshop の hhc.exe でコンパイルするか、Linux の `make` で作ったものを同じフォルダーに置きます。
+
+ソース ファイルを追加・削除したときは `python3 tools/gen_vs2017.py` でプロジェクトを作り直せます (IDE で追加してもかまいません)。
 
 ## ビルド (Linux の mingw-w64)
 

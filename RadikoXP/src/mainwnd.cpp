@@ -4,7 +4,6 @@
 #include "dialogs.h"
 #include <windowsx.h>
 #include <shellapi.h>
-#include <uxtheme.h>
 #include <algorithm>
 
 const wchar_t* MainWindow::kClassName = L"RadikoXPMainWindow";

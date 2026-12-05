@@ -4,6 +4,8 @@
 // インポートする。インポートが 1 つでも解決できないと XP では起動できないので、
 // インポート アドレス (__imp_ シンボル) をここで先に定義してリンカーにこちらを使わせる。
 // 実行時に本物の API があればそれを呼び、無ければ XP で動く代替を使う。
+// Visual Studio (v141_xp) のランタイムは XP に対応しているので、mingw-w64 の 32 ビット ビルドだけで使う
+#if defined(__MINGW32__) && defined(__i386__)
 #include <windows.h>
 #include <stdarg.h>
 #include <stdio.h>
@@ -81,3 +83,4 @@ asm(".section .data\n"
     ".globl __imp__GetThreadId@4\n__imp__GetThreadId@4: .long _XpGetThreadId@4\n"
     ".globl __imp__vsnprintf_s\n__imp__vsnprintf_s: .long _vsnprintf_s\n"
     ".text\n");
+#endif // __MINGW32__ && __i386__

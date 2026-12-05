@@ -2,3 +2,8 @@ build/
 dist/
 tests/uitest/*.exe
 res/preview_*.png
+bin/
+obj/
+.vs/
+*.user
+*.aps
