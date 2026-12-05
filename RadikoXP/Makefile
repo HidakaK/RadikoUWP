@@ -29,7 +29,8 @@ APP_OBJ  := $(patsubst src/%.cpp,$(BUILD)/app/%.o,$(APP_SRC))
 RES_OBJ  := $(BUILD)/app/app_res.o
 
 CHMCMD   ?= $(shell command -v chmcmd 2>/dev/null)
-HELP_SRC := $(wildcard help/*)
+# 拡張子で選ぶ (Windows からコピーしたときにできる "名前:Zone.Identifier" を拾わないように)
+HELP_SRC := $(wildcard help/*.hhp help/*.hhc help/*.hhk help/*.htm help/*.css)
 
 all: $(BUILD)/RadikoXP.exe $(if $(CHMCMD),$(BUILD)/radiko.chm)
 
