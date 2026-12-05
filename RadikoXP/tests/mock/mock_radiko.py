@@ -8,6 +8,7 @@ cacert.pem に入れて使う。受け取った要求は <作業ディレクト�
 
 実行中の切り替え: https://radiko.jp/mock/control?fail_auth=1&deny_stream=0
 """
+import gzip
 import datetime
 import http.server
 import os
@@ -103,6 +104,19 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def send_gzip_chunked(self, body):
+        # 実際の radiko と同じく、番組表は Accept-Encoding に関係なく gzip + chunked で返す
+        data = gzip.compress(body.encode("utf-8"))
+        self.send_response(200)
+        self.send_header("Content-Type", "application/xml; charset=UTF-8")
+        self.send_header("Transfer-Encoding", "chunked")
+        self.send_header("Content-Encoding", "gzip")
+        self.end_headers()
+        for i in range(0, len(data), 4096):
+            part = data[i:i + 4096]
+            self.wfile.write(b"%x\r\n" % len(part) + part + b"\r\n")
+        self.wfile.write(b"0\r\n\r\n")
+
     def do_GET(self):
         global FAIL_AUTH, DENY_STREAM
         host = self.headers.get("Host", "")
@@ -128,9 +142,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
             body.append("</stations>")
             return self.send(200, "".join(body))
         if p.startswith("/v3/program/now/"):
-            return self.send(200, now_xml(p.rsplit("/", 1)[1]))
+            return self.send_gzip_chunked(now_xml(p.rsplit("/", 1)[1]))
         if p.startswith("/v3/program/station/weekly/"):
-            return self.send(200, weekly_xml(p.rsplit("/", 1)[1][:-4]))
+            return self.send_gzip_chunked(weekly_xml(p.rsplit("/", 1)[1][:-4]))
         if p.startswith("/v3/station/stream/pc_html5/"):
             return self.send(200, '<?xml version="1.0" encoding="UTF-8"?><urls>'
                              '<url timefree="0" areafree="0"><playlist_create_url>https://si-f-radiko.smartstream.ne.jp/so/playlist.m3u8</playlist_create_url></url>'

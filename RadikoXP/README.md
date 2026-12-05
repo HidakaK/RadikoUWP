@@ -55,6 +55,7 @@ Fedora のツールチェーンは、この開発環境では試せていませ�
 |---|---|
 | XP の SChannel は TLS 1.0 までで radiko に接続できない | Mbed TLS 2.28 (TLS 1.2) を静的リンク |
 | XP には AAC デコーダーが無い | FAAD2 2.11 (HE-AAC 対応) を静的リンク |
+| radiko の番組表 XML は Accept-Encoding: identity でも gzip で返ることがある (CDN のキャッシュ次第) | `src/inflate.cpp` で gzip / deflate を展開 (外部ライブラリなし) |
 | GCC 13 の libgcc が Vista 以降の API (条件変数・GetThreadId) を、Mbed TLS が XP の msvcrt に無い vsnprintf_s をインポートする | `src/xpcompat.cpp` でインポートを置き換え、実行時に API が無ければ XP で動く代替を使う |
 
 `make checkxp` (`make dist` でも実行) が `objdump -p` でインポートを調べ、XP の DLL に無い関数があれば名前を表示して失敗します。

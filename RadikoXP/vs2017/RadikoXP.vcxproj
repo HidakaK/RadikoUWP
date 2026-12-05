@@ -103,6 +103,7 @@
   <ItemGroup>
     <ClCompile Include="..\src\dialogs.cpp" />
     <ClCompile Include="..\src\http.cpp" />
+    <ClCompile Include="..\src\inflate.cpp" />
     <ClCompile Include="..\src\main.cpp" />
     <ClCompile Include="..\src\mainwnd.cpp" />
     <ClCompile Include="..\src\player.cpp" />
@@ -116,6 +117,7 @@
     <ClInclude Include="..\src\common.h" />
     <ClInclude Include="..\src\dialogs.h" />
     <ClInclude Include="..\src\http.h" />
+    <ClInclude Include="..\src\inflate.h" />
     <ClInclude Include="..\src\mainwnd.h" />
     <ClInclude Include="..\src\player.h" />
     <ClInclude Include="..\src\radiko.h" />

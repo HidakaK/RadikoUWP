@@ -1,4 +1,5 @@
 #include "http.h"
+#include "inflate.h"
 #include <mbedtls/net_sockets.h>
 #include <mbedtls/ssl.h>
 #include <mbedtls/entropy.h>
@@ -255,6 +256,18 @@ bool GetOnce(const std::string& url, const std::vector<std::string>& extra, Http
     } else {
         if (contentLength >= 0 && (long long)body.size() > contentLength) body.resize((size_t)contentLength);
         resp.body.swap(body);
+    }
+    // radiko の番組表は Accept-Encoding: identity でも gzip で返る。Content-Encoding に従って展開する
+    // (ヘッダーが無くても本文が gzip ならば展開する)
+    std::string enc = ToLower(resp.Header("content-encoding"));
+    if (enc.find("gzip") != std::string::npos || (enc.empty() && IsGzip(resp.body))) {
+        Bytes plain;
+        if (!Gunzip(resp.body, plain, resp.error)) return false;
+        resp.body.swap(plain);
+    } else if (enc.find("deflate") != std::string::npos) {
+        Bytes plain;
+        if (!InflateZlib(resp.body, plain, resp.error)) return false;
+        resp.body.swap(plain);
     }
     return true;
 }
