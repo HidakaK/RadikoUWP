@@ -36,10 +36,15 @@ v141_xp ツールセットのランタイムは Windows XP SP3 以降に対応�
 ## ビルド (Linux の mingw-w64)
 
 ```
-sudo apt install mingw-w64 fp-utils   # fp-utils は chmcmd (ヘルプのコンパイル) 用。無ければヘルプを省略
+sudo apt install mingw-w64 fp-utils                                 # Ubuntu / Debian
+sudo dnf install mingw32-gcc-c++ mingw32-winpthreads-static fpc     # Fedora
+# fp-utils / fpc は chmcmd (ヘルプのコンパイル) 用。無ければヘルプを省略
 make            # build/RadikoXP.exe と build/radiko.chm
-make dist       # dist/ に RadikoXP.exe・cacert.pem・radiko.chm
+make dist       # dist/ に RadikoXP.exe・cacert.pem・radiko.chm (make checkxp も実行)
+make checkxp    # exe が XP に無い関数をインポートしていないか確認
 ```
+
+Fedora のツールチェーンは、この開発環境では試せていません (Ubuntu の GCC 13 で確認)。
 
 配布するときは `RadikoXP.exe`、`cacert.pem`、`radiko.chm` を同じフォルダーに置きます。
 `cacert.pem` (Mozilla の CA 一覧) は HTTPS の証明書確認に使います (XP のルート証明書は古いため)。
@@ -52,7 +57,7 @@ make dist       # dist/ に RadikoXP.exe・cacert.pem・radiko.chm
 | XP には AAC デコーダーが無い | FAAD2 2.11 (HE-AAC 対応) を静的リンク |
 | GCC 13 の libgcc が Vista 以降の API (条件変数・GetThreadId) を、Mbed TLS が XP の msvcrt に無い vsnprintf_s をインポートする | `src/xpcompat.cpp` でインポートを置き換え、実行時に API が無ければ XP で動く代替を使う |
 
-ビルド後に `i686-w64-mingw32-objdump -p build/RadikoXP.exe` でインポートを確認し、XP の DLL に無い関数が含まれないことを確かめています。
+`make checkxp` (`make dist` でも実行) が `objdump -p` でインポートを調べ、XP の DLL に無い関数があれば名前を表示して失敗します。
 
 ## テスト
 

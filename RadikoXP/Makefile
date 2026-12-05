@@ -1,11 +1,23 @@
 # radiko XP クライアント: mingw-w64 (i686) でビルドする
 #   make            -> build/RadikoXP.exe
-#   make dist       -> dist/ に exe・cacert.pem・radiko.chm をまとめる
+#   make dist       -> dist/ に exe・cacert.pem・radiko.chm をまとめる (XP で使えない API が無いかも確認)
+#   make checkxp    -> exe が XP に無い API をインポートしていないか確認する
+# 必要なもの:
+#   Ubuntu/Debian: sudo apt install mingw-w64 fp-utils
+#   Fedora:        sudo dnf install mingw32-gcc-c++ mingw32-winpthreads-static fpc
+#   (fp-utils / fpc は chmcmd (ヘルプのコンパイル) 用。無ければヘルプを省略する)
 CROSS   ?= i686-w64-mingw32-
 CC      := $(CROSS)gcc
 CXX     := $(CROSS)g++
 WINDRES := $(CROSS)windres
 BUILD   ?= build
+
+ifeq ($(shell command -v $(CXX) 2>/dev/null),)
+ifeq ($(filter clean,$(MAKECMDGOALS)),)
+$(error $(CXX) が見つかりません。32 ビット Windows 用の mingw-w64 クロス コンパイラーを入れてください \
+  (Fedora: sudo dnf install mingw32-gcc-c++ mingw32-winpthreads-static / Ubuntu: sudo apt install mingw-w64))
+endif
+endif
 
 XPDEFS   := -D_WIN32_WINNT=0x0501 -DWINVER=0x0501 -D_WIN32_IE=0x0600 -DUNICODE -D_UNICODE
 ARCH     := -march=i686
@@ -64,7 +76,24 @@ $(RES_OBJ): res/app.rc src/resource.h res/app.manifest res/*.bmp res/app.ico
 	@mkdir -p $(dir $@)
 	$(WINDRES) -c 65001 -I res -I src $(XPDEFS) res/app.rc -O coff -o $@
 
-dist: all
+# XP (NT 5.1) の DLL に無い主な関数。ツールチェーンによってはランタイムがこれらをインポートする
+VISTA_APIS := InitializeConditionVariable SleepConditionVariableCS SleepConditionVariableSRW WakeConditionVariable \
+  WakeAllConditionVariable InitializeSRWLock AcquireSRWLockExclusive AcquireSRWLockShared ReleaseSRWLockExclusive \
+  ReleaseSRWLockShared TryAcquireSRWLockExclusive InitOnceExecuteOnce InitOnceBeginInitialize GetTickCount64 \
+  GetThreadId GetProcessId FlsAlloc FlsFree FlsGetValue FlsSetValue CreateEventExW CreateMutexExW \
+  CreateSemaphoreExW GetSystemTimePreciseAsFileTime GetCurrentProcessorNumber CompareStringEx LCMapStringEx \
+  GetLocaleInfoEx GetUserDefaultLocaleName SetThreadStackGuarantee QueryFullProcessImageNameW CancelIoEx \
+  GetFileInformationByHandleEx SetFileInformationByHandle InterlockedCompareExchange64 inet_pton inet_ntop \
+  WSAPoll _vsnprintf_s vsnprintf_s _snprintf_s sprintf_s _wfopen_s fopen_s
+
+checkxp: $(BUILD)/RadikoXP.exe
+	@$(CROSS)objdump -p $< > $(BUILD)/imports.txt
+	@bad=0; for f in $(VISTA_APIS); do \
+	  if grep -Eq "^[[:space:]]+[0-9a-f]+[[:space:]]+[0-9]+[[:space:]]+$$f$$" $(BUILD)/imports.txt; then \
+	    echo "XP に無い関数をインポートしています: $$f"; bad=1; fi; done; \
+	  if [ $$bad = 0 ]; then echo "checkxp: XP で使えない関数のインポートはありません"; else exit 1; fi
+
+dist: all checkxp
 	@mkdir -p dist
 	cp $(BUILD)/RadikoXP.exe dist/
 	cp res/cacert.pem dist/
@@ -73,4 +102,4 @@ dist: all
 clean:
 	rm -rf $(BUILD) dist
 
-.PHONY: all dist clean
+.PHONY: all dist clean checkxp
